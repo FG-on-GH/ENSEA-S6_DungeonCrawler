@@ -14,7 +14,7 @@ public class Main {
     GameEngine gameEngine;
     PhysicEngine physicEngine;
 
-    public Main() throws Exception{
+    public Main() throws Exception {
         displayZoneFrame = new JFrame("Java Labs");
         displayZoneFrame.setSize(400,600);
         displayZoneFrame.setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -26,25 +26,57 @@ public class Main {
         physicEngine = new PhysicEngine();
         gameEngine = new GameEngine(hero);
 
-        Timer renderTimer = new Timer(50,(time)-> renderEngine.update());
-        Timer gameTimer = new Timer(50,(time)-> gameEngine.update());
-        Timer physicTimer = new Timer(50,(time)-> physicEngine.update());
-
-        renderTimer.start();
-        gameTimer.start();
-        physicTimer.start();
-
-        displayZoneFrame.getContentPane().add(renderEngine);
-        displayZoneFrame.setVisible(true);
-
         Playground level = new Playground("./data/level1.txt");
-        //SolidSprite testSprite = new DynamicSprite(100,100,test,0,0);
         renderEngine.addToRenderList(level.getSpriteList());
         renderEngine.addToRenderList(hero);
         physicEngine.addToMovingSpriteList(hero);
         physicEngine.setEnvironment(level.getSolidSpriteList());
 
-        displayZoneFrame.addKeyListener(gameEngine);
+        Timer renderTimer = new Timer(50,(time)-> renderEngine.update());
+        Timer gameTimer = new Timer(50,(time)-> gameEngine.update());
+        Timer physicTimer = new Timer(50,(time)-> physicEngine.update());
+
+        // ÉCRAN TITRE
+        TitleScreen titleScreen = new TitleScreen(); // La classe que nous avons créée précédemment
+        displayZoneFrame.getContentPane().add(titleScreen); // On affiche le titre, pas le renderEngine
+        displayZoneFrame.setVisible(true);
+
+        // transition Titre -> Jeu
+        displayZoneFrame.addKeyListener(new java.awt.event.KeyListener() {
+            boolean isGameStarted = false; // Pour éviter de lancer les timers plusieurs fois
+
+            @Override
+            public void keyTyped(java.awt.event.KeyEvent e) {}
+
+            @Override
+            public void keyPressed(java.awt.event.KeyEvent e) {
+                // Si on appuie sur ENTRÉE et que le jeu n'est pas encore lancé
+                if (e.getKeyCode() == java.awt.event.KeyEvent.VK_ENTER && !isGameStarted) {
+                    isGameStarted = true;
+
+                    // On nettoie la fenêtre en retirant l'écran titre
+                    displayZoneFrame.getContentPane().removeAll();
+
+                    // On ajoute le moteur de rendu graphique du jeu
+                    displayZoneFrame.getContentPane().add(renderEngine);
+
+                    // Rafraîchissement obligatoire de la fenêtre Swing
+                    displayZoneFrame.revalidate();
+                    displayZoneFrame.repaint();
+
+                    // On ajoute le GameEngine pour qu'il surveille les touches directionnelles
+                    displayZoneFrame.addKeyListener(gameEngine);
+
+                    // On lance la boucle de jeu
+                    renderTimer.start();
+                    gameTimer.start();
+                    physicTimer.start();
+                }
+            }
+
+            @Override
+            public void keyReleased(java.awt.event.KeyEvent e) {}
+        });
     }
 
     public static void main (String[] args) throws Exception {
