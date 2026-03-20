@@ -67,6 +67,30 @@ public class DynamicSprite extends SolidSprite{
         }
     }
 
+    // HP & Damages
+
+    private int health = 100;
+    private int maxHealth = 100;
+    private long lastDamageTime = 0; // Pour gérer l'invulnérabilité temporaire
+
+    // Méthode sécurisée pour modifier la vie (Encapsulation)
+    public void takeDamage(int damage) {
+        long currentTime = System.currentTimeMillis();
+
+        // Le héros ne peut prendre des dégâts qu'une fois toutes les 2 seconde (1000 ms)
+        if (currentTime - lastDamageTime > 2000) {
+            this.health -= damage;
+            lastDamageTime = currentTime;
+
+            if (this.health <= 0) {
+                this.health = 0;
+                System.out.println("Game Over");
+            } else {
+                System.out.println("HP left : " + this.health);
+            }
+        }
+    }
+
     @Override
     public void draw(Graphics g) {
         int index= (int) (System.currentTimeMillis()/timeBetweenFrame%spriteSheetNumberOfColumn);
