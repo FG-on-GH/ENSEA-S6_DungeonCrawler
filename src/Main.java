@@ -33,6 +33,9 @@ public class Main {
         physicEngine.setEnvironment(level.getSolidSpriteList());
         physicEngine.setTraps(level.getTrapList());
 
+        HealthBar healthBar = new HealthBar(hero);
+        renderEngine.addToRenderList(healthBar); // On ajoute l'interface à l'écran
+
         Timer renderTimer = new Timer(50,(time)-> renderEngine.update());
         Timer gameTimer = new Timer(50,(time)-> gameEngine.update());
         Timer physicTimer = new Timer(50,(time)-> physicEngine.update());

@@ -73,7 +73,14 @@ public class DynamicSprite extends SolidSprite{
     private int maxHealth = 100;
     private long lastDamageTime = 0; // Pour gérer l'invulnérabilité temporaire
 
-    // Méthode sécurisée pour modifier la vie (Encapsulation)
+    public int getHealth() {
+        return this.health;
+    }
+
+    public int getMaxHealth() {
+        return this.maxHealth;
+    }
+
     public void takeDamage(int damage) {
         long currentTime = System.currentTimeMillis();
 
