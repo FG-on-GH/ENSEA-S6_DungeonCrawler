@@ -40,6 +40,29 @@ public class Main {
         Timer gameTimer = new Timer(50,(time)-> gameEngine.update());
         Timer physicTimer = new Timer(50,(time)-> physicEngine.update());
 
+        Timer gameStateTimer = new Timer(50, (time) -> {
+            if (hero.getHealth() <= 0) {
+
+                // On arrête immédiatement tous les moteurs pour geler le jeu
+                renderTimer.stop();
+                gameTimer.stop();
+                physicTimer.stop();
+
+                // On arrête ce timer lui-même pour qu'il ne s'exécute qu'une seule fois
+                ((Timer)time.getSource()).stop();
+
+                // On nettoie la fenêtre de jeu
+                displayZoneFrame.getContentPane().removeAll();
+
+                // écran Game Over
+                displayZoneFrame.getContentPane().add(new GOScreen());
+
+                // On force Swing à redessiner la fenêtre
+                displayZoneFrame.revalidate();
+                displayZoneFrame.repaint();
+            }
+        });
+
         // ÉCRAN TITRE
         TitleScreen titleScreen = new TitleScreen(); // La classe que nous avons créée précédemment
         displayZoneFrame.getContentPane().add(titleScreen); // On affiche le titre, pas le renderEngine
@@ -75,6 +98,7 @@ public class Main {
                     renderTimer.start();
                     gameTimer.start();
                     physicTimer.start();
+                    gameStateTimer.start();
                 }
             }
 
