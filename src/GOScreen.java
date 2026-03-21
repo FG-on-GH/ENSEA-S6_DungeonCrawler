@@ -17,5 +17,9 @@ public class GOScreen extends JPanel {
         g.setColor(Color.WHITE);
         g.setFont(new Font("Arial", Font.PLAIN, 15));
         g.drawString("It's dangerous to go alone...", 90, 300);
+
+        g.setColor(Color.GREEN);
+        g.setFont(new Font("Arial", Font.PLAIN, 15));
+        g.drawString("Restart with ENTER", 90, 350);
     }
 }
