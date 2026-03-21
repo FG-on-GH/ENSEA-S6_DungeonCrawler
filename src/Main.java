@@ -22,14 +22,16 @@ public class Main {
     boolean isGameOver = false;
 
     private void startGame() throws Exception {
-        // 1. On (re)crée tous les objets à neuf !
         DynamicSprite hero = new DynamicSprite(200,300,
                 ImageIO.read(new File("./img/heroTileSheetLowRes.png")),48,50);
 
         renderEngine = new RenderEngine(displayZoneFrame);
         physicEngine = new PhysicEngine();
         gameEngine = new GameEngine(hero);
-        Playground level = new Playground("./data/level1.txt");
+        //Playground level = new Playground("./data/level1.txt");
+        Playground level = new Playground(10, 10, System.currentTimeMillis());
+        displayZoneFrame.getContentPane().setPreferredSize(new Dimension(level.getLevelWidth(), level.getLevelHeight()));
+        displayZoneFrame.pack(); // Ordonne à la fenêtre de s'adapter exactement à la taille du contenu
         HealthBar healthBar = new HealthBar(hero);
 
         // connection des éléments
